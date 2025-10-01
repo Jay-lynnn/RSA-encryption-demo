@@ -1,6 +1,6 @@
 # RSA Encryption Demo
 # -------------------
-# Author: Jesslyn (GitHub: Jay-lynnnn)
+# Author: Jesslyn (GitHub: Jay-lynnn)
 # Description:
 #   A simple implementation of RSA encryption in Python.
 #   - Asks the user to enter two prime numbers
@@ -103,3 +103,4 @@ print("Decrypted text =", msg2)
 
 #Roundtrip check
 print("Roundtrip ok? ", msg2 == msg)
+
