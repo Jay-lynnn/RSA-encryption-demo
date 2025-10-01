@@ -17,7 +17,7 @@ while True:
         print("This isn't even possible to be a prime number, AGAIN!")
         continue
     is_prime = True
-    limit = int(math.sqrt(jawaban_p))
+    limit = int(math.isqrt(jawaban_p))
     for i in range(2, limit + 1):
         if jawaban_p % i == 0:
             is_prime = False
@@ -34,7 +34,7 @@ while True:
         print("This isn't even possible to be a prime number, AGAIN!")
         continue
     is_prime = True
-    limit = int(math.sqrt(jawaban_q))
+    limit = int(math.isqrt(jawaban_q))
     for i in range(2, limit + 1):
         if jawaban_q % i == 0:
             is_prime = False
@@ -74,20 +74,12 @@ print("check (e x d) % phi_n:", (e*d) % phi_n)
 
 print("-------------------------------------------------")
 n = jawaban_p * jawaban_q
+
+if n <= 255:
+    print("n is too small for text (need n > 255). Pick bigger primes.")
+    raise SystemExit
+    
 print("n =", n)
-
-#m = int(input("Your message: "))
-#if m <= 0 or m >= n:
-#    print("Pick a positive number < n.")
-#    raise SystemExit
-
-#C  = pow(m, e, n)
-#m2 = pow(C, d, n)
-
-#print("C (ciphertext) =", C)
-#print("Decrypted m2   =", m2)
-#print("Roundtrip ok?  ", m2 == m)
-
 msg = input("Your secret chat: ") 
 b = msg.encode("utf-8") 
 
@@ -101,6 +93,6 @@ b2 = bytes(m_list)
 msg2 = b2.decode("utf-8", errors="ignore")
 print("Decrypted text =", msg2)
 
-#Roundtrip check
 print("Roundtrip ok? ", msg2 == msg)
+
 
